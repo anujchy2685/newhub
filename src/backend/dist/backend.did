@@ -1,0 +1,199 @@
+type UserRole__1 = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserRole = 
+ variant {
+   admin;
+   user;
+ };
+type UserProfile = 
+ record {
+   email: text;
+   id: UserId;
+   joinDate: Timestamp;
+   name: text;
+   role: UserRole;
+ };
+type UserId = principal;
+type Timestamp = int;
+type TaskStatus = 
+ variant {
+   completed;
+   inProgress;
+   todo;
+ };
+type TaskPriority = 
+ variant {
+   high;
+   low;
+   medium;
+ };
+type TaskFilter = 
+ record {
+   assignedTo: opt UserId;
+   priority: opt TaskPriority;
+   status: opt TaskStatus;
+ };
+type Task = 
+ record {
+   assignedTo: UserId;
+   createdAt: Timestamp;
+   createdBy: UserId;
+   description: text;
+   dueDate: Timestamp;
+   id: EntityId;
+   priority: TaskPriority;
+   status: TaskStatus;
+   title: text;
+   updatedAt: Timestamp;
+ };
+type PaginatedResult_4 = 
+ record {
+   items: vec ActivityRecord;
+   limit: nat;
+   offset: nat;
+   total: nat;
+ };
+type PaginatedResult_3 = 
+ record {
+   items: vec Contact;
+   limit: nat;
+   offset: nat;
+   total: nat;
+ };
+type PaginatedResult_2 = 
+ record {
+   items: vec Lead;
+   limit: nat;
+   offset: nat;
+   total: nat;
+ };
+type PaginatedResult_1 = 
+ record {
+   items: vec Task;
+   limit: nat;
+   offset: nat;
+   total: nat;
+ };
+type PaginatedResult = 
+ record {
+   items: vec UserProfile;
+   limit: nat;
+   offset: nat;
+   total: nat;
+ };
+type LeadStatus = 
+ variant {
+   closedLost;
+   closedWon;
+   contacted;
+   negotiating;
+   new;
+   qualified;
+ };
+type LeadFilter = 
+ record {
+   owner: opt UserId;
+   stage: opt text;
+   status: opt LeadStatus;
+ };
+type Lead = 
+ record {
+   company: text;
+   createdAt: Timestamp;
+   email: text;
+   id: EntityId;
+   name: text;
+   notes: text;
+   owner: UserId;
+   phone: text;
+   stage: text;
+   status: LeadStatus;
+   updatedAt: Timestamp;
+ };
+type EntityType = 
+ variant {
+   contact;
+   lead;
+   task;
+   user;
+ };
+type EntityId = nat;
+type ContactFilter = 
+ record {
+   company: opt text;
+   owner: opt UserId;
+ };
+type Contact = 
+ record {
+   address: text;
+   company: text;
+   createdAt: Timestamp;
+   email: text;
+   id: EntityId;
+   linkedLeadId: opt EntityId;
+   name: text;
+   notes: text;
+   owner: UserId;
+   phone: text;
+   updatedAt: Timestamp;
+ };
+type ActivityRecord = 
+ record {
+   action: text;
+   entityId: EntityId;
+   entityType: EntityType;
+   id: EntityId;
+   timestamp: Timestamp;
+   userId: UserId;
+ };
+type ActivityFilter = 
+ record {
+   entityType: opt EntityType;
+   userId: opt UserId;
+ };
+service : {
+  _initializeAccessControl: () -> ();
+  assignCallerUserRole: (user: principal, role: UserRole__1) -> ();
+  changeUserRole: (targetUser: principal, newRole: UserRole) -> ();
+  createContact: (name: text, email: text, phone: text, company: text,
+   address: text, notes: text, linkedLeadId: opt nat) -> (Contact);
+  createLead: (name: text, email: text, phone: text, company: text, status:
+   LeadStatus, stage: text, notes: text) -> (Lead);
+  createTask: (title: text, description: text, priority: TaskPriority,
+   dueDate: Timestamp, assignedTo: principal) -> (Task);
+  deleteContact: (id: nat) -> (bool);
+  deleteLead: (id: nat) -> (bool);
+  deleteTask: (id: nat) -> (bool);
+  getActivityLog: (filter: ActivityFilter, offset: nat, limit: nat) ->
+   (PaginatedResult_4) query;
+  getCallerUserProfile: () -> (opt UserProfile) query;
+  getCallerUserRole: () -> (UserRole__1) query;
+  getContact: (id: nat) -> (opt Contact) query;
+  getContacts: (filter: ContactFilter, offset: nat, limit: nat) ->
+   (PaginatedResult_3) query;
+  getLead: (id: nat) -> (opt Lead) query;
+  getLeads: (filter: LeadFilter, offset: nat, limit: nat) ->
+   (PaginatedResult_2) query;
+  getTask: (id: nat) -> (opt Task) query;
+  getTasks: (filter: TaskFilter, offset: nat, limit: nat) ->
+   (PaginatedResult_1) query;
+  getTeamMembers: () -> (vec UserProfile) query;
+  getUserProfile: (userId: principal) -> (opt UserProfile) query;
+  inviteUser: (email: text, role: UserRole) -> ();
+  isCallerAdmin: () -> (bool) query;
+  listUsers: (offset: nat, limit: nat) -> (PaginatedResult) query;
+  markTaskComplete: (id: nat) -> (opt Task);
+  removeUser: (userId: principal) -> ();
+  saveCallerUserProfile: (name: text, email: text) -> ();
+  updateContact: (id: nat, name: text, email: text, phone: text, company:
+   text, address: text, notes: text, linkedLeadId: opt nat) -> (opt Contact);
+  updateLead: (id: nat, name: text, email: text, phone: text, company: 
+   text, status: LeadStatus, stage: text, notes: text) -> (opt Lead);
+  updateTask: (id: nat, title: text, description: text, status: TaskStatus,
+   priority: TaskPriority, dueDate: Timestamp, assignedTo: principal) ->
+   (opt Task);
+}

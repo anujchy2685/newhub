@@ -1,0 +1,27 @@
+{
+  "overview": "A modern, full-stack CRM web application for managing customers, leads, and sales pipelines. Features a public landing page, Internet Identity authentication, role-based access, and a rich dashboard with analytics.",
+  "features": [
+    "Public landing page with hero and feature highlights",
+    "Internet Identity authentication",
+    "Role-based access (Admin and User)",
+    "Dashboard with analytics cards and charts",
+    "Lead management with CRUD and pipeline stages",
+    "Contact management with CRUD",
+    "Task tracking with toast deadline notifications",
+    "Search and filter with URL persistence",
+    "Responsive sidebar navigation",
+    "Admin team management and settings"
+  ],
+  "category": "productivity",
+  "tags": [
+    "crm",
+    "leads",
+    "contacts",
+    "tasks",
+    "dashboard",
+    "analytics",
+    "role-based-access",
+    "productivity"
+  ],
+  "last_updated": "2026-04-28T10:47:01.525Z"
+}

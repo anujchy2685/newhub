@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "General Sans";
+    --font-body: "DM Sans";
+    --font-mono: "Geist Mono";
+    --radius: 0.625rem;
+
+    --background: 0.98 0.01 262;
+    --foreground: 0.18 0.02 262;
+    --card: 1.0 0 0;
+    --card-foreground: 0.18 0.02 262;
+    --popover: 1.0 0 0;
+    --popover-foreground: 0.18 0.02 262;
+
+    --primary: 0.45 0.14 262;
+    --primary-foreground: 0.98 0 0;
+
+    --secondary: 0.92 0.02 262;
+    --secondary-foreground: 0.28 0.04 262;
+    --muted: 0.92 0.02 262;
+    --muted-foreground: 0.45 0.04 262;
+
+    --accent: 0.68 0.18 40;
+    --accent-foreground: 0.98 0 0;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.92 0.02 262;
+    --input: 0.95 0.02 262;
+    --ring: 0.45 0.14 262;
+
+    --chart-1: 0.68 0.18 40;
+    --chart-2: 0.45 0.14 262;
+    --chart-3: 0.55 0.16 200;
+    --chart-4: 0.6 0.14 150;
+    --chart-5: 0.75 0.12 320;
+
+    --sidebar: 0.95 0.02 262;
+    --sidebar-foreground: 0.18 0.02 262;
+    --sidebar-primary: 0.45 0.14 262;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.88 0.02 262;
+    --sidebar-accent-foreground: 0.28 0.04 262;
+    --sidebar-border: 0.88 0.02 262;
+    --sidebar-ring: 0.45 0.14 262;
+  }
+
+  .dark {
+    --background: 0.13 0.02 262;
+    --foreground: 0.92 0.01 262;
+    --card: 0.17 0.02 262;
+    --card-foreground: 0.92 0.01 262;
+    --popover: 0.2 0.02 262;
+    --popover-foreground: 0.92 0.01 262;
+
+    --primary: 0.75 0.15 262;
+    --primary-foreground: 0.13 0.02 262;
+
+    --secondary: 0.25 0.04 262;
+    --secondary-foreground: 0.85 0.02 262;
+    --muted: 0.25 0.04 262;
+    --muted-foreground: 0.6 0.03 262;
+
+    --accent: 0.78 0.2 40;
+    --accent-foreground: 0.13 0.02 262;
+
+    --destructive: 0.65 0.19 22;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.25 0.04 262;
+    --input: 0.22 0.04 262;
+    --ring: 0.75 0.15 262;
+
+    --chart-1: 0.78 0.2 40;
+    --chart-2: 0.75 0.15 262;
+    --chart-3: 0.7 0.16 200;
+    --chart-4: 0.68 0.14 150;
+    --chart-5: 0.65 0.12 320;
+
+    --sidebar: 0.17 0.02 262;
+    --sidebar-foreground: 0.92 0.01 262;
+    --sidebar-primary: 0.75 0.15 262;
+    --sidebar-primary-foreground: 0.13 0.02 262;
+    --sidebar-accent: 0.22 0.04 262;
+    --sidebar-accent-foreground: 0.85 0.02 262;
+    --sidebar-border: 0.22 0.04 262;
+    --sidebar-ring: 0.75 0.15 262;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@font-face {
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("/assets/fonts/DMSans.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/assets/fonts/GeistMono.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .shadow-elevated {
+    box-shadow: 0 10px 24px -4px rgba(0, 0, 0, 0.08);
+  }
+
+  .shadow-subtle {
+    box-shadow: 0 2px 8px -1px rgba(0, 0, 0, 0.04);
+  }
+}

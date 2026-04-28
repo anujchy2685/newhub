@@ -1,0 +1,147 @@
+// Version: 1.0.0
+type ActivityRecord__847674325 =
+  {
+    action : Text;
+    entityId : EntityId__892221652;
+    entityType : EntityType__639334611;
+    id : EntityId__892221652;
+    timestamp : Timestamp__301639476;
+    userId : UserId__158757552
+  };
+type Contact__1066054361 =
+  {
+    address : Text;
+    company : Text;
+    createdAt : Timestamp__301639476;
+    email : Text;
+    id : EntityId__892221652;
+    linkedLeadId : ?EntityId__892221652;
+    name : Text;
+    notes : Text;
+    owner : UserId__158757552;
+    phone : Text;
+    updatedAt : Timestamp__301639476
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type EntityId__892221652 = Nat;
+type EntityType__639334611 = {#contact; #lead; #task; #user};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type InviteRecord__729430194 =
+  {createdAt : Timestamp__301639476; email : Text; role : UserRole__41952412};
+type LeadStatus__653971529 =
+  {#closedLost; #closedWon; #contacted; #negotiating; #new_; #qualified};
+type Lead__531162083 =
+  {
+    company : Text;
+    createdAt : Timestamp__301639476;
+    email : Text;
+    id : EntityId__892221652;
+    name : Text;
+    notes : Text;
+    owner : UserId__158757552;
+    phone : Text;
+    stage : Text;
+    status : LeadStatus__653971529;
+    updatedAt : Timestamp__301639476
+  };
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type TaskPriority__853325093 = {#high; #low; #medium};
+type TaskStatus__843367325 = {#completed; #inProgress; #todo};
+type Task__431803600 =
+  {
+    assignedTo : UserId__158757552;
+    createdAt : Timestamp__301639476;
+    createdBy : UserId__158757552;
+    description : Text;
+    dueDate : Timestamp__301639476;
+    id : EntityId__892221652;
+    priority : TaskPriority__853325093;
+    status : TaskStatus__843367325;
+    title : Text;
+    updatedAt : Timestamp__301639476
+  };
+type Timestamp__301639476 = Int;
+type UserId__1043627770 = UserId__158757552;
+type UserId__158757552 = Principal;
+type UserProfile__277265826 =
+  {
+    email : Text;
+    id : UserId__1043627770;
+    joinDate : Timestamp__301639476;
+    name : Text;
+    role : UserRole__41952412
+  };
+type UserRole__1073662873 = {#admin; #guest; #user};
+type UserRole__41952412 = {#admin; #user};
+actor {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1073662873>
+    };
+  stable activityCounter :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Nat]];
+      var elementIndex : Nat__490723111
+    };
+  stable activityLog :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ActivityRecord__847674325]];
+      var elementIndex : Nat__490723111
+    };
+  stable contactCounter :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Nat]];
+      var elementIndex : Nat__490723111
+    };
+  stable contacts :
+    {
+      var root : Node__46230540<Nat, Contact__1066054361>;
+      var size : Nat__490723111
+    };
+  stable leadCounter :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Nat]];
+      var elementIndex : Nat__490723111
+    };
+  stable leads :
+    {
+      var root : Node__46230540<Nat, Lead__531162083>;
+      var size : Nat__490723111
+    };
+  stable taskCounter :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Nat]];
+      var elementIndex : Nat__490723111
+    };
+  stable tasks :
+    {
+      var root : Node__46230540<Nat, Task__431803600>;
+      var size : Nat__490723111
+    };
+  stable userInvites :
+    {
+      var root : Node__46230540<Text, InviteRecord__729430194>;
+      var size : Nat__490723111
+    };
+  stable userProfiles :
+    {
+      var root : Node__46230540<Principal, UserProfile__277265826>;
+      var size : Nat__490723111
+    }
+};
